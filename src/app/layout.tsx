@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import { site } from "@/content/site";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { Navbar } from "@/components/layout/Navbar";
 import "./globals.css";
 
@@ -37,7 +38,7 @@ const personLd = {
   jobTitle: site.role,
   url: site.url,
   email: `mailto:${site.email}`,
-  sameAs: [site.github],
+  sameAs: [site.github, site.linkedin],
 };
 
 export default function RootLayout({
@@ -64,6 +65,7 @@ export default function RootLayout({
           }}
         />
         <SmoothScroll>
+          <ScrollProgress />
           <Navbar />
           {children}
         </SmoothScroll>

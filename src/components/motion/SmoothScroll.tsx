@@ -1,37 +1,51 @@
 "use client";
 
-import { ReactLenis, type LenisRef } from "lenis/react";
+import { ReactLenis, useLenis } from "lenis/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const lenisRef = useRef<LenisRef>(null);
+function LenisSync() {
+  const pathname = usePathname();
 
+  // Keep GSAP ScrollTrigger perfectly synced with every Lenis scroll tick
+  const lenis = useLenis(() => {
+    ScrollTrigger.update();
+  });
+
+  // Reset scroll cleanly when navigating between routes (unless hash anchor)
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof window === "undefined") return;
+    if (!window.location.hash) {
+      if (lenis) {
+        lenis.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
+    const timer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+    return () => window.clearTimeout(timer);
+  }, [pathname, lenis]);
 
-    const lenis = lenisRef.current?.lenis;
-    if (!lenis) return;
+  return null;
+}
 
-    const update = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
-    lenis.on("scroll", ScrollTrigger.update);
-
-    return () => {
-      gsap.ticker.remove(update);
-      lenis.off("scroll", ScrollTrigger.update);
-    };
-  }, []);
-
+export function SmoothScroll({ children }: { children: React.ReactNode }) {
   return (
-    <ReactLenis root ref={lenisRef} options={{ autoRaf: false, smoothWheel: true, lerp: 0.09 }}>
+    <ReactLenis
+      root
+      options={{
+        autoRaf: true,
+        smoothWheel: true,
+        lerp: 0.1,
+        wheelMultiplier: 1,
+        touchMultiplier: 1.5,
+      }}
+    >
+      <LenisSync />
       {children}
     </ReactLenis>
   );

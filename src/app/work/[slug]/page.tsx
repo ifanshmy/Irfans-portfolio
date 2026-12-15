@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, GitBranch } from "lucide-react";
+import { ArrowUpRight, GitBranch } from "lucide-react";
 import { getProjectBySlug, projects, site } from "@/content/site";
 import { ModelViewer } from "@/components/work/ModelViewer";
 import { ContactFooter } from "@/components/sections/ContactFooter";
+import { BackButton } from "@/components/ui/BackButton";
 
 export const dynamicParams = false;
 
@@ -36,13 +37,7 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <main id="main-content" className="bg-background text-foreground">
       <article className="mx-auto max-w-[1040px] px-6 pt-32 pb-20 sm:px-10 lg:px-12">
-        <Link
-          href="/#work"
-          className="link-underline text-sm font-medium text-foreground-muted hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Back to selected work
-        </Link>
+        <BackButton fallbackHref="/#work" label="Back to selected work" />
 
         <header className="mt-10 border-b border-border-subtle pb-12">
           <p className="text-sm font-medium text-accent">

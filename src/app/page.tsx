@@ -1,4 +1,5 @@
 import { Hero } from "@/components/hero/Hero";
+import { AboutMeSection } from "@/components/sections/AboutMeSection";
 import { WorkShowcase } from "@/components/sections/WorkShowcase";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { HobbiesSection } from "@/components/sections/HobbiesSection";
@@ -9,6 +10,7 @@ export default function HomePage() {
   return (
     <main id="main-content" className="relative bg-background">
       <Hero />
+      <AboutMeSection />
       <WorkShowcase />
       <ExperienceSection />
       <HobbiesSection />

@@ -1,3 +1,10 @@
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export function assetPath(path: string): string {
+  if (!path.startsWith("/")) return path;
+  return `${BASE_PATH}${path}`;
+}
+
 export type ProjectModelKind = "gyro" | "steering" | "smartplug" | "cnc";
 
 export type ProjectCaseStudy = {
@@ -37,6 +44,7 @@ export type ExperienceItem = {
 export type AchievementItem = {
   year: string;
   title: string;
+  badge: string;
   detail: string;
 };
 
@@ -48,7 +56,7 @@ export type HobbyItem = {
 
 export type PhotoFrameItem = {
   id: string;
-  src?: string; // TODO: add your photo path e.g. "/photos/frame-01.webp"
+  src?: string;
   alt: string;
   aspect: "portrait" | "landscape" | "wide";
   tone: "warm" | "stone" | "slate" | "sand";
@@ -57,28 +65,72 @@ export type PhotoFrameItem = {
 
 export const site = {
   name: "Irfan Syahmi",
-  role: "Mechanical & Software Engineer",
+  fullName: "Irfan Syahmi Bin Norazman",
+  role: "Mechanical Engineering & IoT Builder",
   positioning:
-    "Mechanical & Manufacturing Engineering student at UKM building hardware, embedded systems, and calm, well-crafted web software.",
-  subPositioning:
-    "I design physical parts in CATIA and Fusion 360, test them with simulation and CFD, wire ESP32 electronics, and build interfaces where clear typography and honest numbers do the talking.",
-  location: "Bangi & Kuala Lumpur, Malaysia",
-  availability: "Available for engineering internships & product collaborations",
+    "3rd-year Mechanical Engineering student at UKM skilled in 3D CAD, FEA, and IoT integration — turning engineering ideas into hardware and calm web software.",
+  location: "Seremban & Bangi, Malaysia",
+  availability: "Seeking practical internship · 27 July – 2 Oct 2026",
   url: "https://ifanshmy.github.io/Irfans-portfolio",
   email: "irfannorazaman@gmail.com",
+  linkedin: "https://www.linkedin.com/in/irfansyahminorazman",
+  whatsapp: "https://wa.me/60197881403",
   github: "https://github.com/ifanshmy",
-  socials: [
-    { label: "GitHub", href: "https://github.com/ifanshmy" },
-    { label: "Email", href: "mailto:irfannorazaman@gmail.com" },
-  ],
+  cv: "/cv.pdf",
+  portrait: "/photos/irfan-portrait-1.jpg",
   og: {
-    ground: "#f8f7f4",
-    ink: "#141518",
-    accent: "#96613b",
+    ground: "#090b0e",
+    ink: "#f5f4f0",
+    accent: "#c87d4b",
   },
 } as const;
 
+export const aboutMe = {
+  eyebrow: "About Me",
+  heading: "Mechanical precision, hands-on IoT, and visual craft",
+  paragraphs: [
+    "I'm Irfan Syahmi Bin Norazman, a Year 3 B.Eng. Mechanical Engineering (Hons) student at The National University of Malaysia (UKM) with a CGPA of 3.57 and a latest semester GPA of 3.89.",
+    "At UKM's ThingsSentral Cloud project, I work as a Research Assistant designing 3D-printed enclosures in Fusion 360 and programming ESP32 smart energy monitors that stream live power telemetry to the cloud.",
+    "Outside the engineering lab, I bring a designer's eye from my background in graphic design and leading media & publicity for UKM Jiwa Za'ba — combining CAD, FEA, embedded systems, and visual storytelling.",
+  ],
+  highlights: [
+    { label: "University", value: "UKM (Year 3)" },
+    { label: "Latest GPA", value: "3.89 / 4.00" },
+    { label: "CGPA (5 Sem)", value: "3.57" },
+    { label: "Internship Window", value: "Jul – Oct 2026" },
+  ],
+  skills: [
+    "AutoCAD",
+    "Inventor",
+    "Fusion 360",
+    "CATIA",
+    "ANSYS FEA",
+    "ESP32 & C++",
+    "ThingsSentral Cloud",
+    "Alibaba Cloud",
+    "Lightroom & Photoshop",
+    "Premiere Pro",
+  ],
+  secondaryFrames: [
+    {
+      id: "about-workshop",
+      // TODO: drop your workshop / CAD build photo at public/photos/about-workshop.jpg
+      alt: "CAD & hardware prototyping frame",
+      tag: "Workshop & CAD",
+      tone: "warm" as const,
+    },
+    {
+      id: "about-competition",
+      // TODO: drop your competition / travel photo at public/photos/about-competition.jpg
+      alt: "International competition & travel frame",
+      tag: "Competitions",
+      tone: "stone" as const,
+    },
+  ],
+} as const;
+
 export const navLinks = [
+  { label: "About", href: "/#about" },
   { label: "Work", href: "/#work" },
   { label: "Experience", href: "/#experience" },
   { label: "Hobbies", href: "/#hobbies" },
@@ -88,48 +140,84 @@ export const navLinks = [
 
 export const experienceList: ExperienceItem[] = [
   {
-    period: "2023 — Present",
-    title: "B.Eng. Mechanical & Manufacturing Engineering",
+    period: "Jun 2024 — Present",
+    title: "Research Assistant & Internship — ThingsSentral Cloud",
     organization: "Universiti Kebangsaan Malaysia (UKM)",
     summary:
-      "Focusing on CAD/CAM assemblies, CFD analysis, embedded electronics, and AI in manufacturing including Mamdani fuzzy control and predictive maintenance.",
+      "Developed an IoT smart energy monitoring plug with custom 3D-designed enclosures (Fusion 360) and ESP32 C++ firmware streaming live appliance power data to the ThingsSentral cloud.",
   },
   {
-    period: "2025 — Present",
-    title: "Creator & Full-Stack Engineer — TradeDesk",
-    organization: "Independent Product",
+    period: "Oct 2023 — Aug 2027",
+    title: "B.Eng. Mechanical Engineering (Hons)",
+    organization: "The National University of Malaysia (UKM)",
     summary:
-      "Architected and shipped v3.8.1 of a private trading journal with a FastAPI statement reconciliation engine supporting Moomoo, Mplus, and Webull PDFs.",
+      "Year 3 undergraduate (CGPA 3.57 · Latest GPA 3.89). Core coursework in Fluid Mechanics, Thermodynamics, Dynamics, Materials Science, CAD/CAM FEA Analysis, and C++.",
   },
   {
-    period: "2025 — 2026",
-    title: "Embedded Firmware & Web Developer",
-    organization: "Personal & Client Builds",
+    period: "Oct 2024 — Jul 2025",
+    title: "Head of Media & Publicity",
+    organization: "UKM Jiwa Za'ba (Wellness Club)",
     summary:
-      "Built ESP32 smart power metrology firmware with LVGL displays and OTA updates, alongside custom static Next.js portfolios with smooth motion.",
+      "Led the media and publicity team, directing visual content creation, social media campaigns, and campus event engagement.",
+  },
+  {
+    period: "May 2023 — Mar 2024",
+    title: "Part-Time Graphic Designer",
+    organization: "Zamaz.clo",
+    summary:
+      "Designed custom corporate and team sublimation apparel directly with clients to meet brand and print production standards.",
+  },
+  {
+    period: "Oct 2021 — Jun 2023",
+    title: "Physical Science Matriculation (CGPA 3.75)",
+    organization: "Kolej Matrikulasi Negeri Sembilan",
+    summary:
+      "Completed Physical Science foundation covering Physics, Chemistry, Computer Science, and Mathematics; previously worked at Careplus Sdn. Bhd. (manufacturing) and Grab Holdings.",
   },
 ];
 
 export const achievementsList: AchievementItem[] = [
   {
-    year: "2026",
-    title: "TradeDesk v3.8.1 Live Release",
-    detail: "Production deployment on GitHub Pages + Render with zero-retention multi-broker PDF verification.",
+    year: "Jul 2024",
+    badge: "1st Place",
+    title: "MIKEF Innovation & Creativity Week (FKAB, UKM)",
+    detail:
+      "Designed and innovated a 50 kg load lift gearbox validated with Finite Element Analysis (FEA) and optimised gear ratios.",
   },
   {
-    year: "2026",
-    title: "KKMM4843 Autonomous Fuzzy Steering & 3D Sim",
-    detail: "Verified 25.6° CoG steering benchmark paired with a browser-native 3D Kuala Lumpur driving simulation.",
+    year: "Nov 2025",
+    badge: "2nd Place",
+    title: "UKM 6th Sustainability Challenges 2025",
+    detail:
+      "Built a functional IoT smart plug integrated with UKM ThingsSentral Cloud to monitor and reduce carbon footprint.",
   },
   {
-    year: "2026",
-    title: "ESP32 Smart Plug with PZEM-004T & OTA",
-    detail: "Complete C++17 PlatformIO firmware combining AC energy sensing, LVGL graphics, and wireless flashing.",
+    year: "Feb 2026",
+    badge: "International",
+    title: "ICAPS International Competition — Jeonbuk National Univ., Korea",
+    detail:
+      "Represented UKM in an international engineering innovation competition in Jeonju developing solutions for small vendor businesses.",
   },
   {
-    year: "2026",
-    title: "CNC Failure Prediction Dashboard (v1.0 → v1.2)",
-    detail: "Three iterative releases translating supervised machine-learning diagnostics into an operator-ready view.",
+    year: "Dec 2025",
+    badge: "International",
+    title: "IoT & ThingsSentral Cloud Trainer — ITB, Indonesia",
+    detail:
+      "Delivered hands-on IoT and cloud integration training to students at Institut Teknologi Bandung (ITB).",
+  },
+  {
+    year: "Oct 2025",
+    badge: "International",
+    title: "China-ASEAN Innovation Quest — Sunway University",
+    detail:
+      "Competed across SEA teams in IoT, mechanical design, and sustainable business modelling for carbon reduction.",
+  },
+  {
+    year: "Jun 2025",
+    badge: "National",
+    title: "Robocon Malaysia — Fabrication & Robot Controller",
+    detail:
+      "Collaborated on mechanical fabrication and real-time robot control for Malaysia's premier national robotics competition.",
   },
 ];
 
@@ -138,59 +226,81 @@ export const hobbiesList: HobbyItem[] = [
     title: "Photography",
     summary:
       "Stepping away from the desk with a camera to study natural light, quiet streets, and clean architectural framing.",
-    tools: "Lightroom Classic · Photoshop",
+    tools: "Lightroom · Photoshop",
   },
   {
-    title: "Travel & Visual Editing",
+    title: "Visual Media & Editing",
     summary:
-      "Documenting places and journeys, then cutting and colour-grading the footage into calm, rhythm-led short edits.",
-    tools: "DaVinci Resolve · Illustrator",
+      "Documenting travel and campus events, then cutting and colour-grading footage into calm, rhythm-led edits.",
+    tools: "Premiere Pro · Illustrator · Canva",
   },
   {
-    title: "3D Printing & Hardware Making",
+    title: "3D CAD & Hardware Making",
     summary:
-      "Turning sketches into physical enclosures, brackets, and ESP32 prototypes you can actually hold and test on a bench.",
-    tools: "Fusion 360 · CATIA · 3D Printing",
+      "Turning mechanical sketches into FEA-tested gearboxes, 3D-printed enclosures, and ESP32 prototypes you can hold.",
+    tools: "Fusion 360 · CATIA · Inventor · ANSYS",
   },
   {
-    title: "Interface & Motion Craft",
+    title: "Web & Interactive Motion",
     summary:
-      "Exploring typography, spacing, and tactile micro-interactions that make everyday software feel effortless.",
-    tools: "Next.js · Three.js · Motion",
+      "Building fast, clean web tools and 3D interfaces where clear typography and motion explain how things work.",
+    tools: "Next.js · Three.js · FastAPI",
   },
 ];
 
 export const photoFrames: PhotoFrameItem[] = [
   {
     id: "frame-01",
-    alt: "Portrait & light study frame",
+    src: "/photos/irfan-portrait-1.jpg",
+    alt: "Irfan Syahmi portrait",
     aspect: "portrait",
     tone: "warm",
     tag: "Portrait",
   },
   {
     id: "frame-02",
-    alt: "Travel & architecture frame",
+    alt: "Jeonju Korea ICAPS international competition frame",
     aspect: "landscape",
     tone: "stone",
-    tag: "Travel",
+    tag: "Jeonju · ICAPS",
   },
   {
     id: "frame-03",
-    alt: "Workshop & hardware build frame",
+    alt: "ITB Bandung IoT trainer session frame",
     aspect: "landscape",
     tone: "slate",
-    tag: "Workshop",
+    tag: "Bandung · ITB",
   },
   {
     id: "frame-04",
-    alt: "Street photography frame",
+    alt: "Robocon Malaysia fabrication frame",
     aspect: "portrait",
     tone: "sand",
-    tag: "Street",
+    tag: "Robocon MY",
   },
   {
     id: "frame-05",
+    alt: "ThingsSentral smart plug hardware bench frame",
+    aspect: "landscape",
+    tone: "warm",
+    tag: "Hardware Lab",
+  },
+  {
+    id: "frame-06",
+    alt: "MIKEF 1st place gearbox prototype frame",
+    aspect: "portrait",
+    tone: "stone",
+    tag: "MIKEF 1st Place",
+  },
+  {
+    id: "frame-07",
+    alt: "Street photography & travel light study frame",
+    aspect: "landscape",
+    tone: "slate",
+    tag: "Travel & Lens",
+  },
+  {
+    id: "frame-08",
     alt: "Wide editorial panorama frame",
     aspect: "wide",
     tone: "stone",
@@ -328,27 +438,27 @@ export const projects: Project[] = [
     slug: "mudo-smart-plug",
     index: "03",
     title: "Mudo Smart Plug",
-    subtitle: "ESP32 AC Power Metrology, LVGL Display & OTA Firmware",
+    subtitle: "ESP32 AC Power Metrology, LVGL Display & ThingsSentral Cloud",
     year: 2026,
-    category: "Hardware",
-    role: "Firmware & Hardware Engineer",
+    category: "Hardware & IoT",
+    role: "Research Assistant & Firmware Engineer",
     summary:
-      "Custom ESP32 smart power outlet built on PlatformIO combining PZEM-004T v3.0 AC energy sensing, ambient DHT monitoring, an onboard LVGL graphical display, WiFiManager, and wireless OTA updates.",
-    tags: ["ESP32", "C++17", "PlatformIO", "LVGL", "ESP-OTA"],
+      "Custom ESP32 smart power outlet built on PlatformIO combining PZEM-004T v3.0 AC energy sensing, Fusion 360 enclosure design, LVGL display, ThingsSentral cloud telemetry, and wireless OTA updates.",
+    tags: ["ESP32", "C++17", "ThingsSentral", "Fusion 360", "LVGL"],
     updated: "2026-08-22",
     repoUrl: "https://github.com/ifanshmy/Mudo-Smart-Plug",
     modelKind: "smartplug",
     metrics: [
-      { label: "MCU", value: "ESP32" },
+      { label: "Award", value: "2nd Place" },
       { label: "Metrology", value: "PZEM-004T" },
       { label: "Updates", value: "Wi-Fi OTA" },
     ],
     caseStudy: {
       problem: [
-        "Off-the-shelf smart plugs lock energy readings inside proprietary cloud apps and rarely provide real-time local diagnostics or hackable firmware for engineering benches.",
+        "Off-the-shelf smart plugs lock energy readings inside proprietary cloud apps and rarely provide real-time local diagnostics or hackable firmware for sustainability research.",
       ],
       role: [
-        "Architected the PlatformIO C++17 firmware, integrated the PZEM-004T v3.0 and DHT sensors, configured the LVGL embedded display stack, and implemented wireless ESP-OTA deployment.",
+        "Designed the 3D enclosure and component layout in Fusion 360, architected the PlatformIO C++17 firmware, integrated PZEM-004T v3.0 and DHT sensors, configured the LVGL display, and connected real-time telemetry to ThingsSentral Cloud.",
       ],
       process: [
         {
@@ -357,9 +467,9 @@ export const projects: Project[] = [
             "Interfaced the ESP32 with the PZEM-004T v3.0 module to sample live voltage, current, active power, and cumulative energy cleanly.",
         },
         {
-          title: "On-device LVGL interface",
+          title: "On-device LVGL interface & ThingsSentral cloud",
           detail:
-            "Enabled 16-bit colour depth and crisp typography in LVGL so load telemetry and thermal status remain legible directly on the enclosure.",
+            "Paired a 16-bit local LVGL status display with real-time cloud logging to ThingsSentral so appliances can be monitored and controlled remotely.",
         },
         {
           title: "Field-ready WiFiManager & OTA",
@@ -368,21 +478,21 @@ export const projects: Project[] = [
         },
       ],
       result: [
-        "Produced a self-contained embedded smart plug firmware stack with local display telemetry, environmental sensing, and zero-cable OTA maintenance.",
+        "Won 2nd Place at the UKM 6th Sustainability Challenges 2025 and served as the live teaching platform during the ITB Bandung IoT training.",
       ],
       builtWith: [
         "ESP32 (espressif32 / Arduino framework)",
         "PlatformIO & GNU C++17",
-        "PZEM-004T v3.0 & Adafruit DHT",
-        "LVGL & Adafruit GFX",
-        "WiFiManager & ArduinoOTA",
+        "Fusion 360 3D Enclosure",
+        "PZEM-004T v3.0 & ThingsSentral Cloud",
+        "LVGL, WiFiManager & ArduinoOTA",
       ],
       specs: [
         ["Controller", "ESP32 DevKit (Dual-Core 240 MHz)"],
         ["Power Sensor", "PZEM-004T v3.0 (V, A, W, kWh)"],
-        ["Environment", "DHT Temperature & Humidity"],
+        ["Cloud Platform", "UKM ThingsSentral Cloud"],
         ["Display Stack", "LVGL 16-bit + Adafruit GFX"],
-        ["Provisioning", "WiFiManager + Authenticated ESP-OTA"],
+        ["Recognition", "2nd Place — UKM 6th Sustainability Challenges 2025"],
       ],
     },
   },

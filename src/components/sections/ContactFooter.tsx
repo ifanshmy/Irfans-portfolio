@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { navLinks, site } from "@/content/site";
+import { SplitText } from "@/components/motion/SplitText";
 
 export function ContactFooter() {
   const [name, setName] = useState("");
@@ -54,7 +55,7 @@ export function ContactFooter() {
     <footer
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-border-subtle bg-background pt-24 pb-12 text-foreground sm:pt-32"
+      className="border-t-2 border-accent bg-background pt-24 pb-12 text-foreground sm:pt-32"
     >
       <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
         <div className="grid gap-14 lg:grid-cols-12 lg:items-start">
@@ -64,7 +65,7 @@ export function ContactFooter() {
               id="contact-heading"
               className="mt-3 font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold leading-[1.02] tracking-[-0.04em] text-foreground"
             >
-              Let&apos;s build something thoughtful.
+              <SplitText text="Let's build something thoughtful" by="words" accentSuffix="." />
             </h2>
 
             <p className="mt-5 max-w-[44ch] font-body text-base leading-relaxed text-foreground-muted">

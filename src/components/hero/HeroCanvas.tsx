@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { ErrorBoundary } from "react-error-boundary";
+import type { HeroModelMode } from "./HeroScene";
 
 const HeroScene = dynamic(() => import("./HeroScene"), {
   ssr: false,
@@ -12,15 +13,21 @@ function FallbackSurface() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_48%,rgba(150,97,59,0.12),transparent_55%)]"
+      className="pointer-events-none absolute inset-0 bg-dark-surface bg-[radial-gradient(circle_at_72%_48%,rgba(200,125,75,0.16),transparent_55%)]"
     />
   );
 }
 
-export function HeroCanvas() {
+export function HeroCanvas({
+  mode,
+  onReady,
+}: {
+  mode: HeroModelMode;
+  onReady: () => void;
+}) {
   return (
     <ErrorBoundary fallback={<FallbackSurface />}>
-      <HeroScene />
+      <HeroScene mode={mode} onReady={onReady} />
     </ErrorBoundary>
   );
 }

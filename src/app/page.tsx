@@ -1,16 +1,18 @@
 import { Hero } from "@/components/hero/Hero";
-import { AboutStats } from "@/components/sections/AboutStats";
 import { WorkShowcase } from "@/components/sections/WorkShowcase";
-import { DisciplinesSection } from "@/components/sections/DisciplinesSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { HobbiesSection } from "@/components/sections/HobbiesSection";
+import { PhotoGallery } from "@/components/sections/PhotoGallery";
 import { ContactFooter } from "@/components/sections/ContactFooter";
 
 export default function HomePage() {
   return (
-    <main className="relative bg-background">
+    <main id="main-content" className="relative bg-background">
       <Hero />
-      <AboutStats />
       <WorkShowcase />
-      <DisciplinesSection />
+      <ExperienceSection />
+      <HobbiesSection />
+      <PhotoGallery />
       <ContactFooter />
     </main>
   );

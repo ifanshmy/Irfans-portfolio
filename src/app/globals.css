@@ -1,42 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  /* Tier 1 — raw palette tokens (only place hex literals appear) */
-  --raw-obsidian-950: #090b0e;
-  --raw-obsidian-900: #11151c;
-  --raw-obsidian-800: #1b222c;
-  --raw-obsidian-700: #283240;
-  --raw-stone-50: #f3f2ee;
-  --raw-stone-100: #e9e7e0;
-  --raw-stone-200: #d4d0c5;
-  --raw-chalk-50: #f5f6f8;
-  --raw-chalk-200: #c7ced8;
-  --raw-steel-400: #8c96a4;
-  --raw-steel-600: #4c5563;
-  --raw-ink-950: #0c0f14;
-  --raw-copper-500: #c87d4b;
-  --raw-copper-400: #df9563;
-  --raw-copper-600: #a86437;
+  /* Tier 1 — raw editorial palette (warm alabaster, charcoal ink, refined bronze) */
+  --raw-paper-50: #f8f7f4;
+  --raw-paper-100: #f0eee9;
+  --raw-paper-200: #e3e0d8;
+  --raw-paper-300: #cfc9bd;
+  --raw-ink-950: #141518;
+  --raw-ink-800: #2b2e35;
+  --raw-ink-600: #575c66;
+  --raw-ink-500: #727782;
+  --raw-dark-950: #121316;
+  --raw-dark-900: #1a1c21;
+  --raw-dark-800: #282b33;
+  --raw-bronze-600: #96613b;
+  --raw-bronze-500: #b07449;
+  --raw-bronze-100: #f3eae2;
 
   /* Tier 2 — semantic roles */
-  --background: var(--raw-obsidian-950);
-  --surface: var(--raw-obsidian-900);
-  --surface-elevated: var(--raw-obsidian-800);
-  --foreground: var(--raw-chalk-50);
-  --foreground-muted: var(--raw-steel-400);
-  --foreground-soft: var(--raw-chalk-200);
-  --border-subtle: var(--raw-obsidian-800);
-  --border-strong: var(--raw-obsidian-700);
+  --background: var(--raw-paper-50);
+  --surface: var(--raw-paper-100);
+  --surface-elevated: #ffffff;
+  --foreground: var(--raw-ink-950);
+  --foreground-soft: var(--raw-ink-800);
+  --foreground-muted: var(--raw-ink-600);
+  --border-subtle: var(--raw-paper-200);
+  --border-strong: var(--raw-paper-300);
 
-  --light-surface: var(--raw-stone-50);
-  --light-surface-alt: var(--raw-stone-100);
-  --light-foreground: var(--raw-ink-950);
-  --light-muted: var(--raw-steel-600);
-  --light-border: var(--raw-stone-200);
+  --dark-surface: var(--raw-dark-950);
+  --dark-card: var(--raw-dark-900);
+  --dark-border: var(--raw-dark-800);
+  --dark-foreground: #f5f4f0;
+  --dark-muted: #9da2ad;
 
-  --accent: var(--raw-copper-500);
-  --accent-bright: var(--raw-copper-400);
-  --accent-deep: var(--raw-copper-600);
+  --accent: var(--raw-bronze-600);
+  --accent-bright: var(--raw-bronze-500);
+  --accent-tint: var(--raw-bronze-100);
 }
 
 @theme inline {
@@ -44,30 +43,27 @@
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
   --color-foreground: var(--foreground);
-  --color-foreground-muted: var(--foreground-muted);
   --color-foreground-soft: var(--foreground-soft);
+  --color-foreground-muted: var(--foreground-muted);
   --color-border-subtle: var(--border-subtle);
   --color-border-strong: var(--border-strong);
 
-  --color-light-surface: var(--light-surface);
-  --color-light-surface-alt: var(--light-surface-alt);
-  --color-light-foreground: var(--light-foreground);
-  --color-light-muted: var(--light-muted);
-  --color-light-border: var(--light-border);
+  --color-dark-surface: var(--dark-surface);
+  --color-dark-card: var(--dark-card);
+  --color-dark-border: var(--dark-border);
+  --color-dark-foreground: var(--dark-foreground);
+  --color-dark-muted: var(--dark-muted);
 
   --color-accent: var(--accent);
   --color-accent-bright: var(--accent-bright);
-  --color-accent-deep: var(--accent-deep);
+  --color-accent-tint: var(--accent-tint);
 
   --font-sans: var(--font-jakarta);
   --font-display: var(--font-jakarta);
-  --font-mono: var(--font-jetbrains);
+  --font-body: var(--font-inter);
 
-  --ease-entrance: cubic-bezier(0.2, 0, 0, 1);
-  --ease-plate: cubic-bezier(0.33, 0, 0, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-@custom-variant short (@media (max-height: 500px));
 
 html {
   font-size: 16px;
@@ -76,73 +72,147 @@ html {
   scroll-behavior: auto;
 }
 
-@media (max-width: 1440px) and (min-width: 1280px) {
-  html {
-    font-size: 1.111111vw;
-  }
-}
-
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-jakarta), var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: var(--accent);
+  background-color: var(--foreground);
   color: var(--background);
 }
 
-/* Technical grid hairlines for schematic surfaces */
-.bg-cad-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--border-subtle) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--border-subtle) 55%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px;
+/* Crisp animated link underline */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
 }
 
-.bg-cad-grid-light {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--light-border) 65%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--light-border) 65%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px;
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 260ms var(--ease-out-expo);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Tactile button step + press */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--foreground);
+  color: var(--background);
+  padding: 0.85rem 1.65rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition:
+    transform 180ms var(--ease-out-expo),
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  background-color: transparent;
+  color: var(--foreground);
+  padding: 0.85rem 1.65rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition:
+    transform 180ms var(--ease-out-expo),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--foreground);
+  background-color: var(--surface);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+/* Subtle photo frame hover zoom */
+.photo-frame-inner {
+  transition: transform 650ms var(--ease-out-expo);
+}
+
+.photo-frame:hover .photo-frame-inner {
+  transform: scale(1.028);
 }
 
 /* Case study editorial typography */
 .prose-case h2 {
   font-family: var(--font-jakarta), sans-serif;
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
-  font-weight: 700;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 600;
   letter-spacing: -0.03em;
-  line-height: 1.1;
+  line-height: 1.15;
   color: var(--foreground);
-  margin-top: 3.5rem;
-  margin-bottom: 1rem;
+  margin-top: 3.25rem;
+  margin-bottom: 0.9rem;
 }
 
 .prose-case p {
-  font-size: 1.05rem;
-  line-height: 1.75;
+  font-family: var(--font-inter), var(--font-jakarta), sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.8;
   color: var(--foreground-soft);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.2rem;
 }
 
 .prose-case ul {
-  margin-top: 1rem;
+  margin-top: 0.75rem;
   margin-bottom: 1.5rem;
-  padding-left: 1.25rem;
+  padding-left: 0;
   list-style-type: none;
 }
 
 .prose-case li {
   position: relative;
   padding-left: 1.25rem;
-  margin-bottom: 0.75rem;
-  font-size: 1rem;
-  line-height: 1.7;
+  margin-bottom: 0.7rem;
+  font-family: var(--font-inter), var(--font-jakarta), sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.75;
   color: var(--foreground-soft);
 }
 
@@ -150,8 +220,8 @@ body {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.72em;
-  width: 0.5rem;
+  top: 0.78em;
+  width: 0.45rem;
   height: 1px;
   background-color: var(--accent);
 }
@@ -161,7 +231,6 @@ body {
   font-weight: 600;
 }
 
-/* Focus visibility */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;

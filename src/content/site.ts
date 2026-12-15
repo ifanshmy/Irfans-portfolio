@@ -27,109 +27,189 @@ export type Project = {
   caseStudy: ProjectCaseStudy;
 };
 
+export type ExperienceItem = {
+  period: string;
+  title: string;
+  organization: string;
+  summary: string;
+};
+
+export type AchievementItem = {
+  year: string;
+  title: string;
+  detail: string;
+};
+
+export type HobbyItem = {
+  title: string;
+  summary: string;
+  tools: string;
+};
+
+export type PhotoFrameItem = {
+  id: string;
+  src?: string; // TODO: add your photo path e.g. "/photos/frame-01.webp"
+  alt: string;
+  aspect: "portrait" | "landscape" | "wide";
+  tone: "warm" | "stone" | "slate" | "sand";
+  tag: string;
+};
+
 export const site = {
   name: "Irfan Syahmi",
-  monogram: "IS",
   role: "Mechanical & Software Engineer",
   positioning:
-    "Mechanical & Manufacturing Engineering student at UKM turning CAD, embedded electronics, and software into systems you can hold and run.",
+    "Mechanical & Manufacturing Engineering student at UKM building hardware, embedded systems, and calm, well-crafted web software.",
   subPositioning:
-    "I design physical parts in CATIA and Fusion 360, test them with CFD and simulation, wire ESP32 hardware, and ship interfaces with clear typography and honest numbers.",
-  location: "Bangi / Kuala Lumpur, Malaysia",
-  coordinates: "2.9225° N, 101.7774° E",
-  availability: "Open for 2026–2027 engineering & product collaborations",
+    "I design physical parts in CATIA and Fusion 360, test them with simulation and CFD, wire ESP32 electronics, and build interfaces where clear typography and honest numbers do the talking.",
+  location: "Bangi & Kuala Lumpur, Malaysia",
+  availability: "Available for engineering internships & product collaborations",
   url: "https://ifanshmy.github.io/Irfans-portfolio",
   email: "irfannorazaman@gmail.com",
-  whatsapp: "https://wa.me/60197881403",
   github: "https://github.com/ifanshmy",
-  cv: "/cv.pdf", // TODO: place your exported CV at public/cv.pdf
   socials: [
     { label: "GitHub", href: "https://github.com/ifanshmy" },
     { label: "Email", href: "mailto:irfannorazaman@gmail.com" },
-    { label: "WhatsApp", href: "https://wa.me/60197881403" },
   ],
   og: {
-    ground: "#090b0e",
-    ink: "#f5f6f8",
-    accent: "#c87d4b",
+    ground: "#f8f7f4",
+    ink: "#141518",
+    accent: "#96613b",
   },
 } as const;
 
 export const navLinks = [
   { label: "Work", href: "/#work" },
-  { label: "Disciplines", href: "/#disciplines" },
-  { label: "Approach", href: "/#approach" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Hobbies", href: "/#hobbies" },
+  { label: "Gallery", href: "/#gallery" },
   { label: "Contact", href: "/#contact" },
 ] as const;
 
-export const stats = [
-  { value: "05", label: "Public Engineering & Web Systems", note: "Shipped on GitHub" },
-  { value: "v3.8", label: "TradeDesk Production Release", note: "3 broker parsers verified" },
-  { value: "25.6°", label: "Fuzzy FIS Steer Benchmark", note: "12 m @ 70 km/h test case" },
-  { value: "04", label: "Core Disciplines", note: "CAD · Embedded · ML · Web" },
-] as const;
+export const experienceList: ExperienceItem[] = [
+  {
+    period: "2023 — Present",
+    title: "B.Eng. Mechanical & Manufacturing Engineering",
+    organization: "Universiti Kebangsaan Malaysia (UKM)",
+    summary:
+      "Focusing on CAD/CAM assemblies, CFD analysis, embedded electronics, and AI in manufacturing including Mamdani fuzzy control and predictive maintenance.",
+  },
+  {
+    period: "2025 — Present",
+    title: "Creator & Full-Stack Engineer — TradeDesk",
+    organization: "Independent Product",
+    summary:
+      "Architected and shipped v3.8.1 of a private trading journal with a FastAPI statement reconciliation engine supporting Moomoo, Mplus, and Webull PDFs.",
+  },
+  {
+    period: "2025 — 2026",
+    title: "Embedded Firmware & Web Developer",
+    organization: "Personal & Client Builds",
+    summary:
+      "Built ESP32 smart power metrology firmware with LVGL displays and OTA updates, alongside custom static Next.js portfolios with smooth motion.",
+  },
+];
 
-export const disciplines = [
+export const achievementsList: AchievementItem[] = [
   {
-    code: "01",
-    title: "Mechanical & CAD",
-    summary:
-      "Parametric part design, assemblies, and aerodynamic or thermal validation before a single gram of filament or stock is cut.",
-    tools: ["CATIA", "Fusion 360", "Autodesk Inventor", "ANSYS", "CFD", "3D Printing"],
+    year: "2026",
+    title: "TradeDesk v3.8.1 Live Release",
+    detail: "Production deployment on GitHub Pages + Render with zero-retention multi-broker PDF verification.",
   },
   {
-    code: "02",
-    title: "Embedded & IoT",
-    summary:
-      "Microcontroller firmware, AC power metrology, sensor fusion, onboard LVGL displays, and over-the-air updates built for daily reliability.",
-    tools: ["ESP32", "Arduino", "PlatformIO", "C / C++", "PZEM-004T", "LVGL", "ESP-OTA"],
+    year: "2026",
+    title: "KKMM4843 Autonomous Fuzzy Steering & 3D Sim",
+    detail: "Verified 25.6° CoG steering benchmark paired with a browser-native 3D Kuala Lumpur driving simulation.",
   },
   {
-    code: "03",
-    title: "AI in Manufacturing",
-    summary:
-      "Explainable fuzzy control systems and supervised failure prediction dashboards engineered for industrial diagnostics and autonomous motion.",
-    tools: ["Python", "Mamdani FIS", "Supervised ML", "NumPy", "Matplotlib", "Telemetry UI"],
+    year: "2026",
+    title: "ESP32 Smart Plug with PZEM-004T & OTA",
+    detail: "Complete C++17 PlatformIO firmware combining AC energy sensing, LVGL graphics, and wireless flashing.",
   },
   {
-    code: "04",
-    title: "Interactive Web & 3D",
-    summary:
-      "Fast, typographically sharp web applications and interactive Three.js interfaces where motion explains state instead of decorating it.",
-    tools: ["Next.js", "TypeScript", "Tailwind CSS", "Three.js", "FastAPI", "PostgreSQL"],
+    year: "2026",
+    title: "CNC Failure Prediction Dashboard (v1.0 → v1.2)",
+    detail: "Three iterative releases translating supervised machine-learning diagnostics into an operator-ready view.",
   },
-] as const;
+];
 
-export const principles = [
+export const hobbiesList: HobbyItem[] = [
   {
-    index: "01",
-    title: "Design first.",
-    body: "Every system starts on paper and in layout — clear hierarchy, restrained palette, honest telemetry, and motion with physical weight.",
+    title: "Photography",
+    summary:
+      "Stepping away from the desk with a camera to study natural light, quiet streets, and clean architectural framing.",
+    tools: "Lightroom Classic · Photoshop",
   },
   {
-    index: "02",
-    title: "Build end to end.",
-    body: "From FastAPI parsers, ESP32 sensor loops, and CAD tolerances all the way to the final interactive hover state and deployment pipeline.",
+    title: "Travel & Visual Editing",
+    summary:
+      "Documenting places and journeys, then cutting and colour-grading the footage into calm, rhythm-led short edits.",
+    tools: "DaVinci Resolve · Illustrator",
   },
   {
-    index: "03",
-    title: "Ship, then sharpen.",
-    body: "Version by version from real feedback — TradeDesk reached v3.8.1 and the CNC failure dashboard iterated through v1.2 by fixing real edge cases.",
+    title: "3D Printing & Hardware Making",
+    summary:
+      "Turning sketches into physical enclosures, brackets, and ESP32 prototypes you can actually hold and test on a bench.",
+    tools: "Fusion 360 · CATIA · 3D Printing",
   },
-] as const;
+  {
+    title: "Interface & Motion Craft",
+    summary:
+      "Exploring typography, spacing, and tactile micro-interactions that make everyday software feel effortless.",
+    tools: "Next.js · Three.js · Motion",
+  },
+];
+
+export const photoFrames: PhotoFrameItem[] = [
+  {
+    id: "frame-01",
+    alt: "Portrait & light study frame",
+    aspect: "portrait",
+    tone: "warm",
+    tag: "Portrait",
+  },
+  {
+    id: "frame-02",
+    alt: "Travel & architecture frame",
+    aspect: "landscape",
+    tone: "stone",
+    tag: "Travel",
+  },
+  {
+    id: "frame-03",
+    alt: "Workshop & hardware build frame",
+    aspect: "landscape",
+    tone: "slate",
+    tag: "Workshop",
+  },
+  {
+    id: "frame-04",
+    alt: "Street photography frame",
+    aspect: "portrait",
+    tone: "sand",
+    tag: "Street",
+  },
+  {
+    id: "frame-05",
+    alt: "Wide editorial panorama frame",
+    aspect: "wide",
+    tone: "stone",
+    tag: "Moments",
+  },
+];
 
 export const projects: Project[] = [
   {
     slug: "tradedesk",
     index: "01",
     title: "TradeDesk",
-    subtitle: "Private Trading Journal & Verified PDF Statement Engine",
+    subtitle: "Private Trading Journal & PDF Statement Engine",
     year: 2026,
-    category: "Full-Stack Product",
+    category: "Product",
     role: "Creator & Sole Engineer",
     summary:
-      "Drop in a monthly broker PDF from Moomoo, Mplus, or Webull. TradeDesk verifies the maths before it touches your ledger, then updates NAV, realised profit, dividends, fees, and win rate.",
-    tags: ["FastAPI", "JavaScript", "PDF Parsing", "GitHub Pages", "Render"],
+      "Drop in a monthly broker PDF from Moomoo, Mplus, or Webull. TradeDesk verifies every figure before touching your ledger, then updates NAV, realised profit, dividends, fees, and win rate.",
+    tags: ["FastAPI", "JavaScript", "PDF Parsing", "GitHub Pages"],
     updated: "2026-11-23",
     repoUrl: "https://github.com/ifanshmy/tradedesk",
     liveUrl: "https://ifanshmy.github.io/tradedesk/",
@@ -142,7 +222,7 @@ export const projects: Project[] = [
     caseStudy: {
       problem: [
         "At the end of every month, active retail investors juggle multiple broker apps, password-protected PDF statements, and fragile spreadsheets that drift out of sync.",
-        "Dividends get double-counted, IPO refunds look like trading profit, and a single missed entry breaks net asset value history. Existing tools either demand cloud brokerage credentials or require manual CSV cleanup.",
+        "Dividends get double-counted, IPO refunds look like trading profit, and a single missed entry breaks net asset value history.",
       ],
       role: [
         "Designed the interface, engineered the FastAPI statement parsing and verification pipeline, and deployed the zero-build-step frontend to GitHub Pages with a Render backend.",
@@ -163,18 +243,13 @@ export const projects: Project[] = [
           detail:
             "Normalized statement layouts across Moomoo, Mplus, and Webull into a single deterministic schema for NAV, realised P&L, cash reserve, and allocation.",
         },
-        {
-          title: "Iterative hardening to v3.8.1",
-          detail:
-            "Refined edge-case accounting for corporate actions, currency fees, and dark/light dashboard clarity across consecutive production releases.",
-        },
       ],
       result: [
-        "Shipped v3.8.1 live on GitHub Pages + Render with full reconciliation across 3 Malaysian/regional broker formats and zero stored statement files.",
+        "Shipped v3.8.1 live on GitHub Pages + Render with full reconciliation across 3 broker formats and zero stored statement files.",
       ],
       builtWith: [
         "FastAPI (Python)",
-        "Vanilla JS / HTML / CSS (zero build step)",
+        "Vanilla JS / HTML / CSS",
         "PDF statement parsers (Moomoo, Mplus, Webull)",
         "GitHub Pages & Render",
       ],
@@ -191,28 +266,28 @@ export const projects: Project[] = [
     slug: "fuzzy-steering-fis",
     index: "02",
     title: "Fuzzy Steering FIS",
-    subtitle: "Autonomous Vehicle Mamdani Control & 3D Street Simulation",
+    subtitle: "Autonomous Vehicle Mamdani Control & 3D Simulation",
     year: 2026,
-    category: "AI in Manufacturing",
+    category: "AI & Control",
     role: "Control Systems & 3D Sim Developer",
     summary:
       "Mamdani Fuzzy Inference System for autonomous obstacle-avoidance steering built for KKMM4843 at UKM, paired with an interactive FIS dashboard and a real-time 3D Kuala Lumpur driving simulation.",
-    tags: ["Mamdani FIS", "Three.js / 3D Sim", "Python", "NumPy", "KKMM4843"],
+    tags: ["Mamdani FIS", "3D Simulation", "Python", "NumPy"],
     updated: "2026-12-11",
     repoUrl: "https://github.com/ifanshmy/fuzzy-assignment-tesla",
     modelKind: "steering",
     metrics: [
-      { label: "Worked Output", value: "25.6°" },
-      { label: "Speed Envelope", value: "120 km/h" },
+      { label: "Benchmark", value: "25.6°" },
+      { label: "Speed Range", value: "120 km/h" },
       { label: "Steer Range", value: "0–45°" },
     ],
     caseStudy: {
       problem: [
         "Autonomous steering near sudden urban obstacles cannot rely on brittle threshold switches — hard rules produce jerky wheel inputs that destabilise a vehicle at highway speeds.",
-        "For KKMM4843 (Artificial Intelligence in Manufacturing), the goal was to design an explainable fuzzy controller that maps obstacle distance and speed into smooth, safe steering angles and proves every stage mathematically.",
+        "For KKMM4843 at UKM, the goal was to build an explainable fuzzy controller that maps obstacle distance and speed into smooth steering angles and proves every stage mathematically.",
       ],
       role: [
-        "Formulated the Mamdani rule base and membership functions in Python, verified the analytical defuzzification, built the interactive report dashboard, and coded the standalone 3D Kuala Lumpur street simulation.",
+        "Formulated the Mamdani rule base and membership functions in Python, verified the analytical defuzzification, built the interactive report dashboard, and coded the standalone 3D driving simulation.",
       ],
       process: [
         {
@@ -223,21 +298,16 @@ export const projects: Project[] = [
         {
           title: "Centre of Gravity defuzzification",
           detail:
-            "Computed crisp steering angles (0–45°) via centroid integration; verified the worked benchmark of 12 m at 70 km/h producing an exact 25.6° steer command.",
+            "Computed crisp steering angles (0–45°) via centroid integration; verified 12 m at 70 km/h producing an exact 25.6° steer command.",
         },
         {
           title: "Live 3D driving verification",
           detail:
-            "Built fuzzy-driving-sim.html — a single-file 3D Kuala Lumpur street environment where the autonomous vehicle runs the live FIS loop to steer around oncoming obstacles.",
-        },
-        {
-          title: "Interactive inspection dashboard",
-          detail:
-            "Paired the 3D simulation with live charts showing fuzzification, rule firing strength, aggregated output surface, and defuzzified centroid in real time.",
+            "Built a single-file 3D Kuala Lumpur street environment where the vehicle runs the live FIS loop to steer around oncoming obstacles.",
         },
       ],
       result: [
-        "Delivered a complete three-part engineering package: Python verification script (fis_steering.py), interactive web report dashboard, and real-time 3D driving simulator.",
+        "Delivered a complete three-part engineering package: Python verification script, interactive web report dashboard, and real-time 3D driving simulator.",
       ],
       builtWith: [
         "Python (NumPy, Matplotlib)",
@@ -250,7 +320,6 @@ export const projects: Project[] = [
         ["Input 1", "Obstacle Distance (0 to 50 m)"],
         ["Input 2", "Vehicle Speed (0 to 120 km/h)"],
         ["Output", "Steering Angle (0 to 45°)"],
-        ["Inference", "Mamdani (min AND · clip · max · CoG)"],
         ["Benchmark Case", "12 m @ 70 km/h → 25.6°"],
       ],
     },
@@ -261,11 +330,11 @@ export const projects: Project[] = [
     title: "Mudo Smart Plug",
     subtitle: "ESP32 AC Power Metrology, LVGL Display & OTA Firmware",
     year: 2026,
-    category: "Embedded Hardware",
+    category: "Hardware",
     role: "Firmware & Hardware Engineer",
     summary:
-      "Custom ESP32 smart power outlet built on PlatformIO combining PZEM-004T v3.0 AC energy sensing, ambient DHT monitoring, an onboard LVGL graphical display, WiFiManager provisioning, and wireless OTA updates.",
-    tags: ["ESP32", "C++17", "PlatformIO", "PZEM-004T", "LVGL", "ESP-OTA"],
+      "Custom ESP32 smart power outlet built on PlatformIO combining PZEM-004T v3.0 AC energy sensing, ambient DHT monitoring, an onboard LVGL graphical display, WiFiManager, and wireless OTA updates.",
+    tags: ["ESP32", "C++17", "PlatformIO", "LVGL", "ESP-OTA"],
     updated: "2026-08-22",
     repoUrl: "https://github.com/ifanshmy/Mudo-Smart-Plug",
     modelKind: "smartplug",
@@ -276,26 +345,26 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       problem: [
-        "Off-the-shelf smart plugs lock energy readings inside proprietary cloud apps and rarely provide real-time local diagnostics or hackable firmware for engineering benches and home labs.",
+        "Off-the-shelf smart plugs lock energy readings inside proprietary cloud apps and rarely provide real-time local diagnostics or hackable firmware for engineering benches.",
       ],
       role: [
-        "Architected the PlatformIO C++17 firmware, integrated the PZEM-004T v3.0 and DHT sensor libraries, configured the LVGL embedded display stack, and implemented wireless ESP-OTA deployment.",
+        "Architected the PlatformIO C++17 firmware, integrated the PZEM-004T v3.0 and DHT sensors, configured the LVGL embedded display stack, and implemented wireless ESP-OTA deployment.",
       ],
       process: [
         {
           title: "Accurate AC metrology via PZEM-004T v3.0",
           detail:
-            "Interfaced the ESP32 with the PZEM-004T v3.0 module to sample live voltage, current, active power, and cumulative energy without crude ADC approximations.",
+            "Interfaced the ESP32 with the PZEM-004T v3.0 module to sample live voltage, current, active power, and cumulative energy cleanly.",
         },
         {
           title: "On-device LVGL interface",
           detail:
-            "Enabled 16-bit colour depth and multi-scale Montserrat typography in LVGL so load telemetry and thermal status remain legible directly on the enclosure.",
+            "Enabled 16-bit colour depth and crisp typography in LVGL so load telemetry and thermal status remain legible directly on the enclosure.",
         },
         {
           title: "Field-ready WiFiManager & OTA",
           detail:
-            "Added captive-portal Wi-Fi provisioning and authenticated ESP-OTA flashing so firmware updates deploy over the local network without opening the mains enclosure.",
+            "Added captive-portal Wi-Fi provisioning and authenticated ESP-OTA flashing so firmware updates deploy wirelessly without opening the enclosure.",
         },
       ],
       result: [
@@ -327,21 +396,21 @@ export const projects: Project[] = [
     role: "ML & Interface Engineer",
     summary:
       "Interactive diagnostic dashboard for CNC machine failure prediction built with supervised learning for KKMM4843, evolved across three versioned iterations (v1.0 to v1.2) for shop-floor clarity.",
-    tags: ["Supervised ML", "Predictive Maintenance", "HTML / JS", "KKMM4843"],
+    tags: ["Supervised ML", "Predictive Maintenance", "JavaScript"],
     updated: "2026-11-22",
     repoUrl: "https://github.com/ifanshmy/cnc-failure-dashboard",
     modelKind: "cnc",
     metrics: [
       { label: "Iterations", value: "v1.0 → v1.2" },
       { label: "Domain", value: "CNC ML" },
-      { label: "Mode", value: "Interactive" },
+      { label: "Format", value: "Interactive" },
     ],
     caseStudy: {
       problem: [
-        "Unplanned CNC spindle, torque, or thermal failures halt production lines and scrap high-value stock. Machine learning models only help machinists when risk scores and contributing sensor parameters are immediately readable.",
+        "Unplanned CNC spindle, torque, or thermal failures halt production lines and scrap stock. Machine learning models only help machinists when risk scores and contributing parameters are immediately readable.",
       ],
       role: [
-        "Built and iterated the supervised-learning CNC failure prediction dashboard across v1.0, v1.1, and v1.2, turning model predictions into an interactive operator diagnostic view.",
+        "Built and iterated the supervised-learning CNC failure prediction dashboard across v1.0, v1.1, and v1.2, turning model predictions into an interactive diagnostic view.",
       ],
       process: [
         {

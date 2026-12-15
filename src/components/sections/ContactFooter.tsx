@@ -2,11 +2,8 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Check, Copy, Mail, MessageSquare } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { navLinks, site } from "@/content/site";
-import { SplitText } from "@/components/motion/SplitText";
-import { Reveal } from "@/components/motion/Reveal";
-import { CornerBrackets } from "@/components/ui/CornerBrackets";
 
 export function ContactFooter() {
   const [name, setName] = useState("");
@@ -29,14 +26,14 @@ export function ContactFooter() {
       return;
     }
 
-    const subject = encodeURIComponent(`Portfolio Enquiry from ${trimmedName}`);
+    const subject = encodeURIComponent(`Portfolio enquiry from ${trimmedName}`);
     const body = encodeURIComponent(
       `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`
     );
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
     setStatus({
       ok: true,
-      text: "Opening your email client with the message pre-filled. You can also copy my address below.",
+      text: "Opening your email client with your message ready to send.",
     });
   };
 
@@ -46,137 +43,116 @@ export function ContactFooter() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      setStatus({ ok: false, text: `Copy failed — email me directly at ${site.email}` });
+      setStatus({ ok: false, text: `Email me directly at ${site.email}` });
     }
   };
 
-  const inputClass =
-    "w-full border-b border-border-strong bg-transparent py-3 text-sm text-foreground placeholder:text-foreground-muted/60 transition-colors focus:border-accent focus:outline-none";
+  const fieldClass =
+    "w-full rounded-xl border border-border-subtle bg-background px-4 py-3 text-sm text-foreground placeholder:text-foreground-muted/60 transition-colors focus:border-foreground focus:outline-none";
 
   return (
     <footer
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative border-t-2 border-accent bg-background pt-24 pb-12 text-foreground sm:pt-32"
+      className="border-t border-border-subtle bg-background pt-24 pb-12 text-foreground sm:pt-32"
     >
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
-        <div className="grid gap-16 lg:grid-cols-12">
-          {/* Left Closing Statement & Direct Channels */}
-          <div className="lg:col-span-6">
-            <Reveal>
-              <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent">
-                05 // Contact
-              </p>
-            </Reveal>
-
+      <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
+        <div className="grid gap-14 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            <p className="text-sm font-medium text-accent">Contact</p>
             <h2
               id="contact-heading"
-              className="mt-4 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-foreground"
+              className="mt-3 font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold leading-[1.02] tracking-[-0.04em] text-foreground"
             >
-              <SplitText text="Let's build something" by="words" accentSuffix="." />
+              Let&apos;s build something thoughtful.
             </h2>
 
-            <Reveal delay={0.12}>
-              <p className="mt-6 max-w-[48ch] text-base leading-relaxed text-foreground-soft">
-                Looking for an engineering collaborator, an interactive 3D web experience, or a
-                hardware-to-software prototype? Reach out directly.
-              </p>
-            </Reveal>
+            <p className="mt-5 max-w-[44ch] font-body text-base leading-relaxed text-foreground-muted">
+              Open for mechanical and software engineering internships, hardware prototypes, and
+              clean web collaborations.
+            </p>
 
-            <Reveal delay={0.18} className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={copyEmail}
-                className="inline-flex items-center gap-2.5 border border-border-strong bg-surface px-4 py-3 font-mono text-xs tracking-[0.12em] uppercase text-foreground-soft transition-colors hover:border-accent hover:text-foreground cursor-pointer"
+                className="btn-secondary cursor-pointer"
               >
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                    Copied {site.email}
+                    <Check className="h-4 w-4 text-accent" aria-hidden="true" />
+                    Copied email
                   </>
                 ) : (
                   <>
-                    <Copy className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    <Copy className="h-4 w-4 text-accent" aria-hidden="true" />
                     {site.email}
                   </>
                 )}
               </button>
 
               <a
-                href={site.whatsapp}
+                href={site.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-border-strong bg-surface px-4 py-3 font-mono text-xs tracking-[0.12em] uppercase text-foreground-soft transition-colors hover:border-accent hover:text-accent"
+                className="btn-secondary"
               >
-                <MessageSquare className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                WhatsApp
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                GitHub
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
-            </Reveal>
+            </div>
           </div>
 
-          {/* Right Static-Ready Contact Form */}
-          <Reveal delay={0.14} className="relative bg-surface p-7 sm:p-9 lg:col-span-6">
-            <CornerBrackets className="text-accent/75" size={10} />
-            <form onSubmit={handleSubmit} className="grid gap-6" noValidate>
-              <label className="grid gap-1.5">
-                <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-foreground-muted">
-                  Name
-                </span>
-                <input
-                  type="text"
-                  name="name"
-                  required
-                  autoComplete="name"
-                  placeholder="Your name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className={inputClass}
-                />
-              </label>
+          <div className="rounded-3xl border border-border-subtle bg-surface-elevated p-7 sm:p-9 lg:col-span-7">
+            <form onSubmit={handleSubmit} className="grid gap-5" noValidate>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <label className="grid gap-2">
+                  <span className="text-xs font-medium text-foreground-soft">Name</span>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    autoComplete="name"
+                    placeholder="Your name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className={fieldClass}
+                  />
+                </label>
 
-              <label className="grid gap-1.5">
-                <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-foreground-muted">
-                  Email
-                </span>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  autoComplete="email"
-                  placeholder="you@domain.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className={inputClass}
-                />
-              </label>
+                <label className="grid gap-2">
+                  <span className="text-xs font-medium text-foreground-soft">Email</span>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    autoComplete="email"
+                    placeholder="you@domain.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className={fieldClass}
+                  />
+                </label>
+              </div>
 
-              <label className="grid gap-1.5">
-                <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-foreground-muted">
-                  Project Brief
-                </span>
+              <label className="grid gap-2">
+                <span className="text-xs font-medium text-foreground-soft">Message</span>
                 <textarea
                   name="message"
                   required
                   rows={4}
-                  placeholder="Tell me what you're building, timeline, or role..."
+                  placeholder="Share a short note about your project or role..."
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className={inputClass}
+                  className={fieldClass}
                 />
               </label>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-2.5 bg-accent px-6 py-3.5 font-mono text-xs font-semibold tracking-[0.14em] uppercase text-background transition-colors duration-150 hover:bg-accent-bright cursor-pointer"
-                >
-                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                  Compose Email
+              <div className="pt-1">
+                <button type="submit" className="btn-primary cursor-pointer">
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  Send message
                 </button>
-                <span className="font-mono text-[11px] text-foreground-muted">
-                  Static GitHub Pages ready
-                </span>
               </div>
 
               {status && (
@@ -189,31 +165,23 @@ export function ContactFooter() {
                 </p>
               )}
             </form>
-          </Reveal>
+          </div>
         </div>
 
-        {/* Footer Bottom Bar */}
-        <div className="mt-20 flex flex-col justify-between gap-6 border-t border-border-subtle pt-8 sm:flex-row sm:items-center">
-          <div className="font-mono text-xs tracking-[0.12em] uppercase text-foreground-muted">
+        <div className="mt-20 flex flex-col justify-between gap-6 border-t border-border-subtle pt-8 text-sm text-foreground-muted sm:flex-row sm:items-center">
+          <p>
             © {new Date().getFullYear()} {site.name} · {site.location}
-          </div>
+          </p>
 
-          <div className="flex flex-wrap items-center gap-6 font-mono text-xs tracking-[0.12em] uppercase text-foreground-muted">
+          <div className="flex flex-wrap items-center gap-6">
             {navLinks.map((item) => (
-              <Link key={item.href} href={item.href} className="transition-colors hover:text-accent">
+              <Link
+                key={item.href}
+                href={item.href}
+                className="transition-colors hover:text-foreground"
+              >
                 {item.label}
               </Link>
-            ))}
-            {site.socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target={s.href.startsWith("http") ? "_blank" : undefined}
-                rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="transition-colors hover:text-accent"
-              >
-                {s.label}
-              </a>
             ))}
           </div>
         </div>

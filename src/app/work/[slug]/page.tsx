@@ -34,48 +34,45 @@ export default async function CaseStudyPage({ params }: Props) {
   const { caseStudy } = project;
 
   return (
-    <main className="bg-background text-foreground">
-      <article className="mx-auto max-w-[1200px] px-6 pt-32 pb-20 sm:px-10 lg:px-14">
+    <main id="main-content" className="bg-background text-foreground">
+      <article className="mx-auto max-w-[1040px] px-6 pt-32 pb-20 sm:px-10 lg:px-12">
         <Link
           href="/#work"
-          className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.14em] uppercase text-foreground-muted transition-colors hover:text-accent"
+          className="link-underline text-sm font-medium text-foreground-muted hover:text-foreground"
         >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          Back to Selected Work
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          Back to selected work
         </Link>
 
         <header className="mt-10 border-b border-border-subtle pb-12">
-          <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent">
-            {project.index} {"//"} {project.year} · {project.role}
+          <p className="text-sm font-medium text-accent">
+            {project.category} · {project.year} · {project.role}
           </p>
-          <h1 className="mt-4 font-display text-[clamp(2.5rem,5.5vw,4.75rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-foreground">
+          <h1 className="mt-3 font-display text-[clamp(2.4rem,5.2vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.04em] text-foreground">
             {project.title}
-            <span className="text-accent">.</span>
           </h1>
           <p className="mt-3 text-lg font-medium text-foreground-soft">{project.subtitle}</p>
-          <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-foreground-muted">
+          <p className="mt-4 max-w-[64ch] font-body text-base leading-relaxed text-foreground-muted">
             {project.summary}
           </p>
 
-          <dl className="mt-10 grid max-w-2xl grid-cols-3 gap-6 border-t border-border-subtle pt-8">
+          <dl className="mt-10 grid max-w-xl grid-cols-3 gap-6 border-t border-border-subtle pt-8">
             {project.metrics.map((m) => (
               <div key={m.label}>
-                <dt className="font-mono text-[11px] tracking-[0.14em] uppercase text-foreground-muted">
-                  {m.label}
-                </dt>
-                <dd className="mt-1.5 font-display text-2xl font-bold tracking-[-0.04em] text-foreground sm:text-3xl">
+                <dt className="text-xs font-medium text-foreground-muted">{m.label}</dt>
+                <dd className="mt-1 font-display text-2xl font-bold tracking-[-0.03em] text-foreground sm:text-3xl">
                   {m.value}
                 </dd>
               </div>
             ))}
           </dl>
 
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="mt-8 flex flex-wrap gap-3.5">
             <a
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-accent px-5 py-3 font-mono text-xs font-semibold tracking-[0.14em] uppercase text-background transition-colors hover:bg-accent-bright"
+              className="btn-primary"
             >
               <GitBranch className="h-4 w-4" aria-hidden="true" />
               View on GitHub
@@ -85,20 +82,18 @@ export default async function CaseStudyPage({ params }: Props) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-border-strong px-5 py-3 font-mono text-xs tracking-[0.14em] uppercase text-foreground-soft transition-colors hover:border-accent hover:text-accent"
+                className="btn-secondary"
               >
-                Open Live Deployment
+                Open live site
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             )}
           </div>
         </header>
 
-        {/* Click-to-load interactive 3D inspection model */}
-        <ModelViewer kind={project.modelKind} index={project.index} title={project.title} />
+        <ModelViewer kind={project.modelKind} title={project.title} />
 
-        {/* Structured Engineering Case Study Body */}
-        <div className="prose-case mx-auto max-w-[74ch]">
+        <div className="prose-case mx-auto max-w-[70ch]">
           <h2>The problem</h2>
           {caseStudy.problem.map((para, i) => (
             <p key={i}>{para}</p>
@@ -109,7 +104,7 @@ export default async function CaseStudyPage({ params }: Props) {
             <p key={i}>{para}</p>
           ))}
 
-          <h2>Process &amp; engineering decisions</h2>
+          <h2>Process &amp; decisions</h2>
           <ul>
             {caseStudy.process.map((step) => (
               <li key={step.title}>
@@ -130,11 +125,11 @@ export default async function CaseStudyPage({ params }: Props) {
                 <tr key={key} className="border-b border-border-subtle">
                   <th
                     scope="row"
-                    className="py-3.5 pr-6 text-left font-mono text-xs tracking-[0.12em] uppercase text-foreground-muted"
+                    className="py-3.5 pr-6 text-left text-xs font-semibold text-foreground-muted"
                   >
                     {key}
                   </th>
-                  <td className="py-3.5 text-foreground-soft">{val}</td>
+                  <td className="py-3.5 font-body text-foreground-soft">{val}</td>
                 </tr>
               ))}
             </tbody>
@@ -148,24 +143,21 @@ export default async function CaseStudyPage({ params }: Props) {
           </ul>
         </div>
 
-        {/* Next Project Navigation */}
         <nav
           aria-label="Next project"
           className="mt-20 flex flex-col justify-between gap-4 border-t border-border-subtle pt-12 sm:flex-row sm:items-end"
         >
           <div>
-            <p className="font-mono text-xs tracking-[0.16em] uppercase text-accent">
-              Next Case Study // {nextProject.index}
-            </p>
+            <p className="text-sm font-medium text-accent">Next project</p>
             <Link
               href={`/work/${nextProject.slug}`}
-              className="mt-2 inline-flex items-center gap-3 font-display text-3xl font-bold tracking-[-0.03em] text-foreground transition-colors hover:text-accent sm:text-5xl"
+              className="mt-2 inline-flex items-center gap-2 font-display text-3xl font-bold tracking-[-0.03em] text-foreground transition-colors hover:text-accent sm:text-4xl"
             >
               {nextProject.title}
-              <ArrowUpRight className="h-7 w-7 text-accent" aria-hidden="true" />
+              <ArrowUpRight className="h-6 w-6 text-accent" aria-hidden="true" />
             </Link>
           </div>
-          <span className="font-mono text-xs text-foreground-muted">{nextProject.category}</span>
+          <span className="text-sm text-foreground-muted">{nextProject.category}</span>
         </nav>
       </article>
 

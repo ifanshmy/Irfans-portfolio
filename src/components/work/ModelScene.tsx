@@ -145,11 +145,9 @@ export default function ModelScene({ kind }: { kind: ProjectModelKind }) {
         <OrbitControls makeDefault enableDamping dampingFactor={0.07} />
       </Canvas>
 
-      <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center justify-between gap-4 border border-border-subtle bg-background/85 px-4 py-2.5 backdrop-blur-sm">
-        <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-foreground-muted">
-          Drag to orbit · Scroll to zoom
-        </span>
-        <label className="flex items-center gap-3 font-mono text-[11px] tracking-[0.14em] uppercase text-foreground">
+      <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-dark-border bg-dark-surface/85 px-4 py-2.5 backdrop-blur-md">
+        <span className="text-xs text-dark-muted">Drag to orbit · Scroll to zoom</span>
+        <label className="flex items-center gap-3 text-xs font-medium text-dark-foreground">
           <span>Explode</span>
           <input
             type="range"
@@ -158,9 +156,9 @@ export default function ModelScene({ kind }: { kind: ProjectModelKind }) {
             step={0.01}
             value={explode}
             onChange={(e) => setExplode(Number(e.target.value))}
-            className="w-28 accent-[var(--accent)] cursor-pointer"
+            className="w-28 accent-[var(--accent-bright)] cursor-pointer"
           />
-          <span className="w-9 text-right text-accent">{Math.round(explode * 100)}%</span>
+          <span className="w-9 text-right text-accent-bright">{Math.round(explode * 100)}%</span>
         </label>
       </div>
     </div>

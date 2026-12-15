@@ -10,23 +10,19 @@ export default function ErrorPage({
 }) {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background px-6 text-center text-foreground">
-      <p className="font-mono text-xs tracking-[0.2em] uppercase text-accent">Runtime Fault</p>
-      <h1 className="mt-4 font-display text-5xl font-extrabold tracking-[-0.04em]">
-        Something broke<span className="text-accent">.</span>
+      <p className="text-sm font-medium text-accent">Error</p>
+      <h1 className="mt-3 font-display text-4xl font-bold tracking-[-0.035em] sm:text-5xl">
+        Something went wrong
       </h1>
-      <p className="mt-4 max-w-[44ch] text-sm text-foreground-muted">
-        Try reloading this view, or email{" "}
+      <p className="mt-4 max-w-[42ch] font-body text-sm text-foreground-muted">
+        Try reloading this view, or reach out directly at{" "}
         <a href={`mailto:${site.email}`} className="text-accent underline">
           {site.email}
         </a>
         .
       </p>
-      <button
-        type="button"
-        onClick={reset}
-        className="mt-8 bg-accent px-6 py-3 font-mono text-xs font-semibold tracking-[0.14em] uppercase text-background hover:bg-accent-bright cursor-pointer"
-      >
-        Try Again
+      <button type="button" onClick={reset} className="btn-primary mt-8 cursor-pointer">
+        Try again
       </button>
     </main>
   );

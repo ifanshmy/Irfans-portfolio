@@ -1,26 +1,176 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Tier 1 — raw palette tokens (only place hex literals appear) */
+  --raw-obsidian-950: #090b0e;
+  --raw-obsidian-900: #11151c;
+  --raw-obsidian-800: #1b222c;
+  --raw-obsidian-700: #283240;
+  --raw-stone-50: #f3f2ee;
+  --raw-stone-100: #e9e7e0;
+  --raw-stone-200: #d4d0c5;
+  --raw-chalk-50: #f5f6f8;
+  --raw-chalk-200: #c7ced8;
+  --raw-steel-400: #8c96a4;
+  --raw-steel-600: #4c5563;
+  --raw-ink-950: #0c0f14;
+  --raw-copper-500: #c87d4b;
+  --raw-copper-400: #df9563;
+  --raw-copper-600: #a86437;
+
+  /* Tier 2 — semantic roles */
+  --background: var(--raw-obsidian-950);
+  --surface: var(--raw-obsidian-900);
+  --surface-elevated: var(--raw-obsidian-800);
+  --foreground: var(--raw-chalk-50);
+  --foreground-muted: var(--raw-steel-400);
+  --foreground-soft: var(--raw-chalk-200);
+  --border-subtle: var(--raw-obsidian-800);
+  --border-strong: var(--raw-obsidian-700);
+
+  --light-surface: var(--raw-stone-50);
+  --light-surface-alt: var(--raw-stone-100);
+  --light-foreground: var(--raw-ink-950);
+  --light-muted: var(--raw-steel-600);
+  --light-border: var(--raw-stone-200);
+
+  --accent: var(--raw-copper-500);
+  --accent-bright: var(--raw-copper-400);
+  --accent-deep: var(--raw-copper-600);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-soft: var(--foreground-soft);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-light-surface: var(--light-surface);
+  --color-light-surface-alt: var(--light-surface-alt);
+  --color-light-foreground: var(--light-foreground);
+  --color-light-muted: var(--light-muted);
+  --color-light-border: var(--light-border);
+
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-deep: var(--accent-deep);
+
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
+
+  --ease-entrance: cubic-bezier(0.2, 0, 0, 1);
+  --ease-plate: cubic-bezier(0.33, 0, 0, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@custom-variant short (@media (max-height: 500px));
+
+html {
+  font-size: 16px;
+  background-color: var(--background);
+  color: var(--foreground);
+  scroll-behavior: auto;
+}
+
+@media (max-width: 1440px) and (min-width: 1280px) {
+  html {
+    font-size: 1.111111vw;
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--background);
+}
+
+/* Technical grid hairlines for schematic surfaces */
+.bg-cad-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border-subtle) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border-subtle) 55%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-cad-grid-light {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--light-border) 65%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--light-border) 65%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Case study editorial typography */
+.prose-case h2 {
+  font-family: var(--font-jakarta), sans-serif;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--foreground);
+  margin-top: 3.5rem;
+  margin-bottom: 1rem;
+}
+
+.prose-case p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--foreground-soft);
+  margin-bottom: 1.25rem;
+}
+
+.prose-case ul {
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+  padding-left: 1.25rem;
+  list-style-type: none;
+}
+
+.prose-case li {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--foreground-soft);
+}
+
+.prose-case li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 0.5rem;
+  height: 1px;
+  background-color: var(--accent);
+}
+
+.prose-case strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
 }
